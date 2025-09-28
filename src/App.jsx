@@ -1,14 +1,16 @@
 import "./App.css";
 import Counter from "./components/Counter";
 import Header from "./components/Header";
-import { useState } from "react";
+import { useReducer } from "react";
+import { countReducer } from "./reducer/countReducer";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [state, dispatch] = useReducer(countReducer, { count: 0 });
+
   return (
     <>
-      <Header count={count} />
-      <Counter count={count} setCount={setCount} />
+      <Header count={state.count} />
+      <Counter count={state.count} dispatch={dispatch} />
     </>
   );
 }
