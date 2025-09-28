@@ -1,9 +1,11 @@
-function Counter({ count, setCount }) {
+function Counter({ count, dispatch }) {
+  function handleClick() {
+    dispatch({ type: "increment" });
+  }
+
   return (
     <div className="card">
-      <button onClick={() => setCount((count) => count + 1)}>
-        count is {count}
-      </button>
+      <button onClick={handleClick}>count is {count}</button>
     </div>
   );
 }
