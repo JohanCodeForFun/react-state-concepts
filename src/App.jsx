@@ -2,13 +2,17 @@ import "./App.css";
 import Counter from "./components/Counter";
 import Header from "./components/Header";
 import { useState } from "react";
+import { CountContext } from "./context/CountContext";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [count, addToCount] = useState(0);
+
   return (
     <>
-      <Header count={count} />
-      <Counter count={count} setCount={setCount} />
+      <CountContext value={{ count, addToCount }}>
+        <Header />
+        <Counter />
+      </CountContext>
     </>
   );
 }
